@@ -239,7 +239,7 @@ test("claimedFirsts: Kargon's 60 always carries its own label, even when not fir
   const early = ms("Early", "level", "60", "observed", "2026-11-01T00:00:00.000Z", { classId: "shaman" });
   const claims = claimedFirsts(kargon, computeFirsts([early, kargon]), computeFirsts([early]));
   assert.equal(claims.length, 1);
-  assert.match(claims[0], /^First Kargon to reach level 60/);
+  assert.match(claims[0], /First Kargon to reach level 60/);
   const fifty = ms("Kargon Forever", "level", "50", "observed", "2026-11-05T00:00:00.000Z");
   const earlyFifty = ms("Early", "level", "50", "observed", "2026-11-01T00:00:00.000Z");
   assert.deepEqual(claimedFirsts(fifty, computeFirsts([earlyFifty, fifty]), computeFirsts([earlyFifty])), []);

@@ -234,7 +234,7 @@ export function computeFirsts(all: Milestone[], currentNames: string[] = [], rac
 // A one-off label for a particular character's 60, claimed however the race went.
 const honorific = (name: string): string | null =>
   name.toLowerCase().split(" ")[0] === "kargon"
-    ? "First Kargon to reach level 60 — the prophecy is fulfilled, the legend of Kargon Forever begins 🐉"
+    ? "🎉👑 First Kargon to reach level 60 👑🎉 — 🔮 the prophecy is fulfilled, ⚔️ the legend of Kargon Forever begins 🐉🔥✨"
     : null;
 
 // Labels for the categories `m` now leads, for the Discord announcement. With `before` (the
