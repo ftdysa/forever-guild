@@ -234,6 +234,17 @@ test("claimedFirsts lists only the categories the milestone now leads", () => {
   assert.deepEqual(claimedFirsts(rank, computeFirsts([rank])), ["First to reach PvP rank 7"]);
 });
 
+test("claimedFirsts: Kargon's 60 always carries its own label, even when not first", () => {
+  const kargon = ms("Kargon Forever", "level", "60", "observed", "2026-11-05T00:00:00.000Z", { classId: "shaman" });
+  const early = ms("Early", "level", "60", "observed", "2026-11-01T00:00:00.000Z", { classId: "shaman" });
+  const claims = claimedFirsts(kargon, computeFirsts([early, kargon]), computeFirsts([early]));
+  assert.equal(claims.length, 1);
+  assert.match(claims[0], /^First Kargon to reach level 60/);
+  const fifty = ms("Kargon Forever", "level", "50", "observed", "2026-11-05T00:00:00.000Z");
+  const earlyFifty = ms("Early", "level", "50", "observed", "2026-11-01T00:00:00.000Z");
+  assert.deepEqual(claimedFirsts(fifty, computeFirsts([earlyFifty, fifty]), computeFirsts([earlyFifty])), []);
+});
+
 test("a level crossing is dated between the last snapshot below and the first at or above it", () => {
   const below = snap({ day: "2026-11-01", level: 18 });
   const at = snap({ day: "2026-11-02", level: 22 });

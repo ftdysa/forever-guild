@@ -231,6 +231,12 @@ export function computeFirsts(all: Milestone[], currentNames: string[] = [], rac
   };
 }
 
+// A one-off label for a particular character's 60, claimed however the race went.
+const honorific = (name: string): string | null =>
+  name.toLowerCase().split(" ")[0] === "kargon"
+    ? "First Kargon to reach level 60 — the prophecy is fulfilled, the legend of Kargon Forever begins 🐉"
+    : null;
+
 // Labels for the categories `m` now leads, for the Discord announcement. With `before` (the
 // firsts before `m` was recorded), a category that already had a dated holder is not claimed:
 // each category is announced once, however later records re-sort it.
@@ -245,6 +251,7 @@ export function claimedFirsts(m: Pick<Milestone, "name" | "kind" | "key" | "clas
       overall,
       leads((f) => f.byClassLevel[m.classId]?.[m.key]) && `First ${findClass(m.classId)?.name ?? m.classId} to reach level 60`,
       m.race && leads((f) => f.byRace[m.race as string]) && `First ${m.race} to reach level 60`,
+      honorific(m.name),
     ].filter((s): s is string => !!s);
   }
   if (m.kind === "skill") {
